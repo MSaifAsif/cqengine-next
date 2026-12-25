@@ -77,6 +77,8 @@ public class KryoSerializer<O> implements PojoSerializer<O> {
     @SuppressWarnings({"ArraysAsListWithZeroOrOneArgument", "WeakerAccess"})
     protected Kryo createKryo(Class<?> objectType) {
         Kryo kryo = new Kryo();
+        // Kryo 5.0.0-RC1 wrote reference markers by default, including for the root object.
+        kryo.setReferences(true);
         // Instantiate serialized objects via a no-arg constructor when possible, falling back to Objenesis...
         kryo.setInstantiatorStrategy(new DefaultInstantiatorStrategy(new StdInstantiatorStrategy()));
         // Register the object which this index will persist...
