@@ -253,7 +253,10 @@
             <plugin>
                 <groupId>org.antlr</groupId>
                 <artifactId>antlr4-maven-plugin</artifactId>
-                <version>4.10.1</version>
+                <!-- Keep in sync with the antlr4-runtime dependency below: generated
+                     parser sources call RuntimeMetaData.checkVersion() at load time,
+                     so a plugin/runtime version mismatch fails at runtime. -->
+                <version>4.13.2</version>
                 <executions>
                     <execution>
                         <id>antlr</id>
@@ -301,7 +304,8 @@
         <dependency>
             <groupId>org.antlr</groupId>
             <artifactId>antlr4-runtime</artifactId>
-            <version>4.10.1</version>
+            <!-- Must match antlr4-maven-plugin version; see the plugin comment above. -->
+            <version>4.13.2</version>
         </dependency>
         <dependency>
             <groupId>net.jodah</groupId>
